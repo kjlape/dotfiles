@@ -76,6 +76,10 @@ o.bind(
 )
 o.bind("SUPER + ALT + X", "Extract text (OCR) from screenshot", "omarchy-capture-text")
 
+-- Scrolling layout: pull the focused window out of a stacked column into its own column.
+-- (Super+J sends togglesplit, which only dwindle understands.)
+o.bind("SUPER + ALT + J", "Promote window to its own column", hl.dsp.layout("promote"))
+
 ----------------------------------------------------------------------
 -- External peripherals (portable; harmless when the device is absent)
 ----------------------------------------------------------------------
