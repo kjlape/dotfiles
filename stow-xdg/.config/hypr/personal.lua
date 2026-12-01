@@ -98,6 +98,45 @@ for _, name in ipairs({ "protoarc-xk01-tp-keyboard", "protoarc-xk01-tp-keyboard-
 	})
 end
 
+-- XREAL Air 2 Pro glasses (EDID description "Nreal Air 2 Pro <serial>").
+-- Matched by description, so this follows them to any port and touches no
+-- other glasses: workarounds for how Hyprland 0.56 has treated this model,
+-- untested on others. See grove's docs/glasses-on-linux.md.
+local air2pro = "desc:Nreal Air 2 Pro"
+
+-- Fixed scale, rather than "auto" (scale 2, 960 x 540), which once left
+-- Hyprland hiding them from apps. Mode is "preferred", not a pinned
+-- 1920x1080@60: the glasses' preferred mode is 1920x1080@60 in 2D and
+-- 3840x1080 in 3D (SBS), and pinning 1920 left 3D showing only the left eye.
+-- disabled = false so a reload also undoes a kick cut short.
+hl.monitor({ output = air2pro, mode = "preferred", position = "auto-right", scale = 1.6, disabled = false })
+
+-- The kick: disable, then enable. Brings them back when they stay dark
+-- though Hyprland drives them (a full modeset; a DPMS cycle wasn't enough).
+local air2pro_kicked_at = -math.huge
+local function kick_air2pro()
+	air2pro_kicked_at = os.time()
+	hl.monitor({ output = air2pro, disabled = true })
+	hl.timer(function()
+		hl.monitor({ output = air2pro, disabled = false })
+	end, { type = "oneshot", timeout = 1000 })
+end
+o.bind("SUPER + CTRL + G", "Wake the XREAL Air 2 Pro", kick_air2pro)
+
+-- Kick them once after every plug-in, when they're most likely to be dark.
+-- Enabling them fires monitor.added again, so skip the echo of a recent kick.
+-- hl.on("monitor.added", function(monitor)
+-- 	local description = monitor and monitor.description or ""
+-- 	if description:sub(1, #"Nreal Air 2 Pro") ~= "Nreal Air 2 Pro" then
+-- 		return
+-- 	end
+-- 	if os.time() - air2pro_kicked_at < 10 then
+-- 		return
+-- 	end
+-- 	air2pro_kicked_at = os.time()
+-- 	hl.timer(kick_air2pro, { type = "oneshot", timeout = 2000 })
+-- end)
+
 ----------------------------------------------------------------------
 -- Machine-specific
 ----------------------------------------------------------------------
