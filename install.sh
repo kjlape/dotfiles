@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 set -eux
 
+OS="$(uname)"
+
+if ! command -v stow >/dev/null 2>&1; then
+  if [[ "$OS" == "Darwin" ]]; then
+    brew install stow
+  else
+    sudo pacman -Sy stow
+  fi
+fi
+
 for dir in stow-*/
 do
   ln -sf ../.stow-local-ignore $dir/
