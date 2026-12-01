@@ -7,4 +7,7 @@ do
   stow -v --target=$HOME $dir
   test -f "$(basename $dir)_after".sh && bash "$(basename $dir)_after".sh
 done
+
+# Custom pacman repos (no-op off Arch); the stowed pre-refresh-pacman hook re-runs it.
+./pacman/setup.sh
 exit 0

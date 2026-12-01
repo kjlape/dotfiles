@@ -1,0 +1,6 @@
+#!/bin/bash
+# `omarchy refresh pacman` (and `omarchy channel set`) just rewrote
+# /etc/pacman.conf from the channel template: re-add the custom repos.
+# This file is stowed as a symlink into the dotfiles repo, so follow it there.
+dotfiles="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../../../.." && pwd)"
+exec "$dotfiles/pacman/setup.sh"

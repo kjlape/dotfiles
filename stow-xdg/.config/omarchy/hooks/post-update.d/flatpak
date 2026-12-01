@@ -1,0 +1,4 @@
+#!/bin/bash
+# Update Flatpak apps after `omarchy update`. No-op when Flatpak isn't installed.
+command -v flatpak >/dev/null || exit 0
+flatpak update -y

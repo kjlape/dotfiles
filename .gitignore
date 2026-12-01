@@ -9,6 +9,7 @@
 !/stow-xdg/.config/zsh/
 !/stow-xdg/.config/nvim-migration/
 !/stow-xdg/.config/kitty/
+!/stow-xdg/.config/omarchy/
 
 *.bak
 
