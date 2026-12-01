@@ -10,6 +10,8 @@
 !/stow-xdg/.config/nvim-migration/
 !/stow-xdg/.config/kitty/
 !/stow-xdg/.config/omarchy/
+!/stow-xdg/.config/systemd/
+!/stow-xdg/.config/wireplumber/
 
 *.bak
 
