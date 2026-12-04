@@ -33,11 +33,13 @@ if [[ "$1" == *"://"* ]] || [[ "$1" =~ ^[^/[:space:]]+@[^/[:space:]]+:[^/[:space
   ORG="${ADDR[0]}"
   REPO="${ADDR[1]}"
 else
+  [[ $# == 1 && $1 != */* ]] && set -- "${GLOAN_ORG:?set GLOAN_ORG or pass <org>/<repo>}/$1"
   IFS='/' read -ra ADDR <<< "$1"
   ADDR=("${ADDR[@]: -2:2}")
   ORG="${ADDR[0]}"
   REPO="${ADDR[1]-$2}"
-  REMOTE_URL="git@github.com:$ORG/$REPO.git"
+  HOST="${GLOAN_HOST:-github.com}"
+  REMOTE_URL="git@$HOST:$ORG/$REPO.git"
 fi
 
 ORG_DIR="$HOME/dev/$ORG"
