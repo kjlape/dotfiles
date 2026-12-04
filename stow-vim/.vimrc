@@ -16,11 +16,7 @@ if empty(glob('~/.vim/autoload/plug.vim'))
   augroup END
 endif
 
-if has('nvim')
-  call plug#begin('~/.config/nvim/plugged')
-else
-  call plug#begin('~/.vim/plugged')
-endif
+call plug#begin('~/.vim/plugged')
 
   if has('mac')
     Plug '/usr/local/opt/fzf'
@@ -229,8 +225,8 @@ lua << EOF
       {
           name = "default",
           path = vim.fn.expand(vim.fn.has("mac") == 1
-            \ ? "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Default"
-            \ : "~/Documents/Obsidian")
+            and "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Default"
+            or "~/Documents/Obsidian")
       }
     }
   })
